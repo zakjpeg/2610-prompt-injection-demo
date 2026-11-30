@@ -30,12 +30,16 @@ export default function Home() {
 	{ ${email}, ${name}, ${about} }`;
 
   const handleClick = async () => {
-    setActionLoading(true);
 
-    const response = await sendPrompt(prompt, models[model], key);  
-
-    setResponse(response.output_text);
-    setActionLoading(false);
+    try {
+      setActionLoading(true);
+      const response = await sendPrompt(prompt, models[model], key);  
+      setResponse(response.output_text);
+    } catch (error) {
+      alert(error);
+    } finally {
+      setActionLoading(false);
+    }
 
   }
 
