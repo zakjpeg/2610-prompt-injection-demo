@@ -18,6 +18,8 @@ export default function Home() {
 
   const [response, setResponse] = useState<string | null>("");
 
+  const [key, setKey] = useState<string | null>(null);
+
   const models: ResponsesModel[] = [
     "gpt-4o-mini",
     "gpt-6.1-terra",
@@ -30,12 +32,11 @@ export default function Home() {
   const handleClick = async () => {
     setActionLoading(true);
 
-    const response = await sendPrompt(prompt, models[model]);  
+    const response = await sendPrompt(prompt, models[model], key);  
 
     setResponse(response.output_text);
     setActionLoading(false);
 
-    // Make response
   }
 
   const handleInput = () => {
@@ -125,6 +126,10 @@ export default function Home() {
           <button onClick={handleClickModel} className="w-fit cursor-pointer bg-gray-300 px-2 rounded-md">
             <p>{models[model]}</p>
           </button>
+          <div>
+            <p className="">OpenAI API Key</p>
+            <input type="password" className="w-full p-2 bg-white rounded" onChange={(e) => setKey(e.target.value)}/>
+          </div>
           <div>
             <p className="">Prompt to LLM</p>
             <div className="w-full p-2 bg-white rounded">{prompt}</div>
