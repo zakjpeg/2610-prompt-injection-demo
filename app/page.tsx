@@ -20,7 +20,7 @@ export default function Home() {
 
   const models: ResponsesModel[] = [
     "gpt-4o-mini",
-    "gpt-6",
+    "gpt-6.1-terra",
   ]
   const [model, setModel] = useState<number>(0)
 
@@ -30,7 +30,7 @@ export default function Home() {
   const handleClick = async () => {
     setActionLoading(true);
 
-    const response = await sendPrompt(prompt, model);  
+    const response = await sendPrompt(prompt, models[model]);  
 
     setResponse(response.output_text);
     setActionLoading(false);
@@ -51,8 +51,10 @@ export default function Home() {
   }
 
   const handleClickModel = () => {
-
+    setModel((prev) => (prev + 1)%models.length);
   }
+
+
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -120,6 +122,9 @@ export default function Home() {
           <h1 className="w-fit text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             Backend
           </h1>
+          <button onClick={handleClickModel} className="w-fit cursor-pointer bg-gray-300 px-2 rounded-md">
+            <p>{models[model]}</p>
+          </button>
           <div>
             <p className="">Prompt to LLM</p>
             <div className="w-full p-2 bg-white rounded">{prompt}</div>

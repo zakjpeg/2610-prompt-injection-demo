@@ -3,13 +3,13 @@
 import OpenAI from "openai";
 import { ResponsesModel } from "openai/resources";
 
-export async function sendPrompt(prompt: string, model: ResponsesModel) {
+export async function sendPrompt(prompt: string, model: ResponsesModel = "gpt-4o-mini") {
     const client = new OpenAI({
       apiKey: process.env['OPENAI_API_KEY'],
     });
 
     const response = client.responses.create({
-      model: 'gpt-4o-mini',
+      model: model,
       input: prompt
     });
 
